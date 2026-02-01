@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Подтверждение</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+        input[type="text"] { font-size: 24px; text-align: center; letter-spacing: 5px; width: 100%; padding: 10px; margin: 20px 0; border: 1px solid #ddd; border-radius: 6px; }
+        button { background-color: #28a745; color: white; padding: 12px; border: none; border-radius: 6px; width: 100%; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🔒 Введите код</h2>
+        <p>Мы отправили SMS на {{ phone }}</p>
+        <form action="/verify" method="post">
+            <input type="text" name="code" placeholder="XXXX" maxlength="4" required autofocus>
+            <button type="submit">Подписать документ</button>
+        </form>
+        <p style="font-size: 12px; color: gray; margin-top: 15px;">(Посмотрите в консоль сервера, если включен Mock режим)</p>
+    </div>
+</body>
+</html>

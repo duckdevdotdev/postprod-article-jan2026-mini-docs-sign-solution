@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Проверка документа</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 400px; text-align: center; }
+        .upload-area { border: 2px dashed #ccc; padding: 20px; border-radius: 8px; margin: 20px 0; cursor: pointer; }
+        button { background-color: #6c757d; color: white; padding: 10px; border: none; border-radius: 6px; width: 100%; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🔍 Проверка подлинности</h2>
+        {% if result %}
+            {{ result|safe }}
+            <br><a href="/check">Проверить другой</a>
+        {% else %}
+            <p>Загрузите файл, чтобы проверить, подписывался ли он в нашем сервисе.</p>
+            <form action="/check" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" required style="margin-bottom: 20px;">
+                <button type="submit">Проверить</button>
+            </form>
+            <br>
+            <a href="/" style="text-decoration: none; color: #007bff;">← Вернуться на главную</a>
+        {% endif %}
+    </div>
+</body>
+</html>
